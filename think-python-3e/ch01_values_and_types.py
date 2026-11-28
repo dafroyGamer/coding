@@ -153,4 +153,30 @@ The process of finding and correcting errors.
 # ==========================================
 # 9. Exercise (p. 10)
 # ==========================================
-  
+“If a number ends in 0.5, does Python round
+up or down?”
+
+# Explanation: Python's built-in round() function uses round half to even (also know as banker round) it mean that it round to the nearest even integer
+# How round() behave:
+print(round(3.5)) # 4 (Round to the nearest even integer)
+print(round(-2.5)) # -2 
+Print(round(2.5)) # 2 
+print(round(4.5)) # 4 
+
+1. You can use a minus sign to make a negative number like -2. What happens if
+you put a plus sign before a number? What about 2++2?
+
+ 2. What happens if you have two values with no operator between them, like 4 2?
+
+3. If you call a function like round(42.5), what happens if you leave out one or
+both parentheses?
+
+ # Explanation:
+ print(-2) # -2
+ pirnt(+9) # 9 (leave the number unchanged)
+ print(2++2) # 4 (will add the number normally like a + sign)
+ print(4 2) # SyntaxError: invalid syntax. Perhaps you forgot a comma?
+ print(round(42.5)) # 42 (round to the nearest even integer)
+ print 29 # SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+
+ 
