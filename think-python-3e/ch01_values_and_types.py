@@ -179,4 +179,40 @@ both parentheses?
  print(round(42.5)) # 42 (round to the nearest even integer)
  print 29 # SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
 
- 
+
+What is the type of the value of the following expressions? Make your best guess for
+each one, and then use type to find out.
+
+#Explanation:
+print(type(765)) # Guess: int ✓ Solution: int 
+print(tyoe(2.718)) # Guess: int ✕ Solution: float 
+print(type('2 pi')) # Guess: str ✓ Solution: str 
+print(type(abs(-7)) # Guess: abs ✕ Solution: int
+print(type(abs(-7.0)) # Guess: float ✓ Solution: float
+print(type(abs)) #  Guess: abs ✕ Solution: builtin_function_or_method (wth bro)
+print(type(int)) # Guess: int ✕ Solution: type
+print(type(type)) # Guess: type ✓ Solution: type
+
+Exercise
+The following questions give you a chance to practice writing arithmetic expressions:
+1. How many seconds are there in 42 minutes 42 seconds?
+print(42 * 60 + 42) # 2562 second
+      
+2. How many miles are there in 10 kilometers? Hint: there are 1.61 kilometers in a
+mile.
+print(1.61 * 6.21) # about 6.21 miles
+      
+3. If you run a 10 kilometer race in 42 minutes 42 seconds, what is your average
+pace in seconds per mile?
+print(2562 / 10) # 256.2 second
+      
+4. What is your average pace in minutes and seconds per mile?
+idk never run really often
+      
+5. What is your average speed in miles per hour?
+idk just like i said never run really often
+
+
+ COMPLETED ch01     
+      
+      
