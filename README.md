@@ -3,7 +3,7 @@
 # I am learning python as my first programming language (starting from scratch using **Think python: think python how to think like a computer scientist (3rd edition)**
 
 ## Progress Tracker 📚 ('Think python, 3rd edition')
-- [ ] **Chapter 1:** Programming as a Way of Thinking *(completed)
+- [✅] **Chapter 1:** Programming as a Way of Thinking *(completed)
 - [ ] **Chapter 2:** Variables and Statements *
 - [ ] **Chapter 3:** Functions *
 - [ ] **Chapter 4:** Functions and Interfaces *
