@@ -1,13 +1,3 @@
-"""
-Book: Think Python, 3rd Edition
-Chapter 1: Programming as a Way of Thinking
-Sections Covered:
-- Arithmetic Operators (p. 1)
-- Expressions (p. 3)
-- Arithmetic Functions (p. 4)
-- Strings (p. 5)
-- Values and Types (p. 6)
-"""
 
 # ==========================================
 # 1. ARITHMETIC OPERATORS (p. 1)
