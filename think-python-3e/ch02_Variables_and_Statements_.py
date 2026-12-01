@@ -1,5 +1,5 @@
 # ==========================================
-# 1. Variables and statement (p. 1)
+# 2. Variables (p. 1)
 # ==========================================
 # variables and function
 N = 23
@@ -10,6 +10,30 @@ print(pi * 2) # 6.283185307179586
 message = 'And now for something completely different'
 print(mesagge) # And now for something completely different
 print(len(message)) # 42
+
+# ==========================================
+# 2. State Diagrams (p. 2)
+# ==========================================
+A common way to represent variables on paper is to write the name with an arrow
+pointing to its value:
+n ---> 17
+pi ---> 3.141592653589793
+message ---> 'And now for something completely different
+This kind of figure is called a state diagram because it shows what state each of the
+variables is in (think of it as the variable’s state of mind). We’ll use state diagrams
+throughout the book to represent a model of how Python stores variables and their
+values.
+
+# ==========================================
+# 3. Variable Names (p. 3)
+# ==========================================
+# Variable Names
+Variable names can be as long as you like. They can contain both letters and numbers,
+but they can’t begin with a number. It is legal to use uppercase letters, but it is conven‐
+tional to use only lowercase for variable names.
+The only punctuation that can appear in a variable name is the underscore character,
+_. It is often used in names with multiple words, such as your_name or air
+speed_of_unladen_swallow.
 
 # illegal variables symbol or name
 If you give a variable an illegal name, you get a syntax error. The name million! is
@@ -51,6 +75,9 @@ You don’t have to memorize this list. In most development environments, keywor
 are displayed in a different color; if you try to use one as a variable name, you’ll know
 Red = mean keyword
  
+# ==========================================
+# 4. The import Statement (p. 4)
+# ==========================================
 # import statement
 In order to use some Python features, you have to import them. For example, the fol‐
 lowing statement imports the math module:
@@ -74,6 +101,9 @@ print(math.pow(5, 2)) # 25
 
 at this point we've seen two ways to use the power. first is the math.pow or operator ** ,either one is fine but most the tine the operator is used more often
 
+# ==========================================
+# 5. Expressions and Statements (p. 5)
+# =========================================
 # Expressions and Statements
 combinement of many expression:
 import math
@@ -93,6 +123,9 @@ import math
 Computing the value of an expression is called evaluation. Running a statement is
 called execution.
 
+# ==========================================
+# 6. The print function (p. 6)
+# =========================================
 # print function
 When you evaluate an expression, the result is displayed:
 n = 17
@@ -121,4 +154,169 @@ import math
 print('The value of pi is approximately', math.pi) # The value of pi is approximately 3.141592653589793
 (Notice that the print function puts a space between the values)
 
+# ==========================================
+# 7. Arguments (p. 7)
+# =========================================
 # Arguments
+When you call a function, the expression in parentheses is called an argument. Nor‐
+mally I would explain why, but in this case the technical meaning of a term has
+almost nothing to do with the common meaning of the word, so I won’t even try.
+
+Some of the functions we’ve seen so far take only one argument, like int:
+print(int('101')) # 101
+
+Some take two, like math.pow:
+import math 
+print(math.pow(5, 2)) # 25.0 
+
+Some can take additional arguments that are optional. For example, int can take a
+second argument that specifies the base of the number:
+print(int('101', 2)) # 5
+(The sequence of digits 101 in base 2 represents the number 5 in base 10).
+
+round also takes an optional second argument, which is the number of decimal places
+to round off to:
+import math
+print(round(math.pi, 3)) # 3.142 (the behind is three because there is a 3, argument making it only showing three decimals)
+
+Some functions can take any number of arguments, like print:
+print('Any', 'number', 'of', 'arguments') # Any number of arguments
+
+If you call a function and provide too many arguments, that’s a TypeError:
+float('123.0', 2) # TypeError: float expected at most 1 argument, got 2
+
+If you provide too few arguments, that’s also a TypeError:
+import math 
+print(math.pow(2)) # TypeError: pow expected 2 arguments, got 1
+
+And if you provide an argument with a type the function can’t handle, that’s a Type
+Error, too:
+import math
+print(math.sqrt('123')) # TypeError: must be real number, not str
+
+This kind of checking can be annoying when you are getting started, but it helps you
+detect and correct errors.
+
+# ==========================================
+# 8. Comments (p. 8)
+# =========================================
+# Comments
+As programs get bigger and more complicated, they will be harder to read. fornal language are dense different than natural language and is it often difficult to look at a piece of code and figure out
+what it is doing and why.
+
+For this reason, it is a good idea to add notes to your programs to explain in natural
+language what the program is doing. These notes are called comments, and they start
+with the # symbol (e.g) :
+# number of seconds in 42:42
+seconds = 42 * 60 + 42
+
+In this case, the comment appears on a line by itself. You can also put comments at
+the end of a line:
+miles = 10 / 1.61 # 10 kilometers in miles
+
+Everything from the # to the end of the line is ignored—it has no effect on the execu‐
+tion of the program.Comments are most useful when they document non-obvious
+features of the code. It is reasonable to assume that the reader can figure out what the
+code does; it is more useful to explain why.
+
+This comment is redundant with the code and useless:
+v = 8 # assign 8 to v TRASHHHHHHHHHHH
+
+This comment contains useful information that is not in the code:
+v = 8 # velocity in miles per hour (GOOOOOODDDDD)
+
+Good variable names can reduce the need for comments, but long names can make
+complex expressions hard to read, so there is a trade-off.
+
+# ==========================================
+# 9. Debugging (p. 9)
+# =========================================
+# Debugging 
+Three kinds of errors can occur in a program: syntax errors, runtime errors, and
+semantic errors. It's useful to distinguish among them in order to track them down
+more quickly (three type of error):
+
+Syntax error (the most classic)
+  “Syntax” refers to the structure of a program and the rules about that structure. If
+  there is a syntax error anywhere in your program, Python does not run the pro‐
+  gram. It displays an error message immediately
+
+Runtime error
+  If there are no syntax errors in your program, it can start running. But if some‐
+  thing goes wrong, Python displays an error message and stops. This type of error
+  is called a runtime error. It is also called an exception because it indicates that
+  something exceptional has happened.
+
+Semantic error
+  The third type of error is “semantic,” which means related to meaning. If there is
+  a semantic error in your program, it runs without generating error messages, but
+  it does not do what you intended. Identifying semantic errors can be tricky
+  because it requires you to work backward by looking at the output of the pro‐
+  gram and trying to figure out what it is doing
+
+# The example of the three error
+1. As we’ve seen, an illegal variable name is a syntax error:
+million! = 1000000
+
+ell In[43], line 1
+ million! = 1000000
+ ^
+SyntaxError: invalid syntax
+
+2. If you use an operator with a type it doesn’t support, that’s a runtime error:
+'126' / 3
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+
+3. Finally, here’s an example of a semantic error. Suppose we want to compute the aver‐
+age of 1 and 3, but we forget about the order of operations and write this:
+1 + 3 / 2
+2.5
+(When this expression is evaluated, it does not produce an error message, so there is
+no syntax error or runtime error. But the result is not the average of 1 and 3, so the
+program is not correct. This is a semantic error because the program runs but it
+doesn’t do what’s intended.)
+
+# ==========================================
+# 10. Glossary (p. 10)
+# =========================================
+# Glossary
+variable: A name that refers to a value.
+
+assignment statement: A statement that assigns a value to a variable.
+
+ state diagram: A graphical representation of a set of variables and the values they
+refer to.
+
+keyword: A special word used to specify the structure of a program.
+
+import statement: A statement that reads a module file and creates a module object.
+
+ module: A file that contains Python code, including function definitions and some‐
+times other statements.
+
+ dot operator: The operator, ., used to access a function in another module by speci‐
+fying the module name followed by a dot and the function name.
+
+statement: One or more lines of code that represent a command or action.
+
+evaluate: Perform the operations in an expression in order to compute a value.
+
+execute: Run a statement and do what it says.
+
+argument: A value provided to a function when the function is called. Each argu‐
+ment is assigned to the corresponding parameter in the function.
+
+comment: Text included in a program that provides information about the program
+but has no effect on its execution.
+
+ runtime error: An error that causes a program to display an error message and exit.
+exception: An error that is detected while the program is running.
+
+ semantic error: An error that causes a program to do the wrong thing, but not to
+display an error message.
+
+# ==========================================
+# 11. Exercises (p. 11)
+# =========================================
+# Exercises
+ 
