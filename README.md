@@ -4,7 +4,7 @@
 
 ## Progress Tracker 📚 ('Think python, 3rd edition')
 - [✅] **Chapter 1:** Programming as a Way of Thinking *(completed)
-- [ ] **Chapter 2:** Variables and Statements *
+- [ ] **Chapter 2:** Variables and Statements *(completed - The print function)
 - [ ] **Chapter 3:** Functions *
 - [ ] **Chapter 4:** Functions and Interfaces *
 - [ ] **Chapter 5:** Conditionals and Recursion *
@@ -29,4 +29,5 @@
 ## 📝 Learning Log :
 * **24 november, 2026:** Read Chapter 1 up to **Values and Types**. Practiced checking types with `type()` and converting between `int`, `float`, and `str`.
 * **28 november, 2026:** Read Chapter 1 up to **Glossary**. Practiced checking Formal language are a language that use for specific thing made by a person, always remember that natural and formal language are different while may they have some exact common but they are different.
-* **29 november, 2026:** Read chapter one up to **Exercise 2**. Practiced checking round() behave by rounding to the nearest even integer(also know as banker round), we can make negative number by -2, adding a plus sign before a number leave the number unchanged, making 2++4 to a number will make it work the same as the plus sign(+) and doing print(4 2) and print 29 will make a sytax error and completed ch01 of think python after the last few question from exercises
+* **29 november, 2026:** Read chapter 1 up to **Exercise 2**. Practiced checking round() behave by rounding to the nearest even integer(also know as banker round), we can make negative number by -2, adding a plus sign before a number leave the number unchanged, making 2++4 to a number will make it work the same as the plus sign(+) and doing print(4 2) and print 29 will make a sytax error and completed ch01 of think python after the last few question from exercises
+* **1 desember, 2026:** Read chapter 
