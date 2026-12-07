@@ -319,4 +319,77 @@ display an error message.
 # 11. Exercises (p. 11)
 # =========================================
 # Exercises
+ 1. We’ve seen that n = 17 is legal. What about 17 = n?
+17 = n
+print(n)
+# SyntaxError:
+17 = n
+    ^^
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
+
+2. How about x = y = 1?
+x = y = 1
+print(x) # 1 (same as the oppsite)
+
+x = y = 1
+print(x, y) # 1 1 (same as the oppsite)
+
+3. In some languages every statement ends with a semicolon (;). What happens if
+you put a semicolon at the end of a Python statement?
+
+3. In some languages every statement ends with a semicolon (;). What happens if
+you put a semicolon at the end of a Python statement?
+SKIBIDI = 38;
+print(SKIBIDI) # 38 ( work the same as normal statemetn would do)
+
+4. What if you put a period at the end of a statement?
+SKIBIDI = 38.
+print(SKIBIDI) # 38.0 (become a floating number)
+
+5. What happens if you spell the name of a module wrong and try to import maath?
+import maath
+print(maath.sqrt(20))
+# ModuleNotFoundError:
+Traceback (most recent call last):
+  File "c:\Users\user\Downloads\punya royyan\Project Oxford🎓\Program coding\test.py", line 1, in <module>
+    import maath
+ModuleNotFoundError: No module named 'maath'
+
+Part 1. The volume of a sphere with radius r is 4/3πr3. What is the volume of a sphere
+with radius 5? Start with a variable named radius and then assign the result to a vari‐
+able named volume. Display the result. Add comments to indicate that radius is in
+centimeters and volume is in cubic centimeters.
+
+radius = 5 # in centimeters
+volume  = (4/3) * 3.14159 * (radius ** 5) # in cubic centimeters
+print (volume) # 13089.958333333332 
+
+Part 2. A rule of trigonometry says that for any value of x, (cos x)^2 + (sin x)^2 = 1.Let’s see if it’s true for a specific value of x like 42 
+Create a variable named x with this value. Then use math.cos and math.sin to com‐
+pute the sine and cosine of x, and the sum of their squares.
+The result should be close to 1. It might not be exactly 1 because floating-point arith‐
+metic is not exact—it is only approximately correct
  
+import math
+x = 42
+print((math.cos(x)**2 + math.sin(x)**2)) # 1.0 (floating number)
+
+Part 3. In addition to pi, the other variable defined in the math module is e, which
+represents the base of the natural logarithm, written in math notation as e. If you are
+not familiar with this value, ask a virtual assistant “What is math.e?” Now let’s com‐
+pute e2 three ways:
+1. Use math.e and the exponentiation operator (**).
+2. Use math.pow to raise math.e to the power 2.
+3. Use math.exp, which takes as an argument a value, x, and computes ex.
+You might notice that the last result is slightly different from the other two. See if you
+can find out which is correct.
+
+import math
+print(math.e ** 2) # 20.085536923187664 "not same"
+
+import math
+print(math.pow(math.e, 2)) # 7.3890560989306495 "same"
+
+import math
+x = 2
+print(math.exp(x)) # 7.38905609893065 "same"
