@@ -4,8 +4,8 @@
 
 ## Progress Tracker 📚 ('Think python, 3rd edition')
 - [✅] **Chapter 1:** Programming as a Way of Thinking *(completed)
-- [ ] **Chapter 2:** Variables and Statements *(completed - Glossary* - Exercises next*)
-- [ ] **Chapter 3:** Functions *
+- [✅] **Chapter 2:** Variables and Statements *(completed)
+- [ ] **Chapter 3:** Functions *(funtions - next)
 - [ ] **Chapter 4:** Functions and Interfaces *
 - [ ] **Chapter 5:** Conditionals and Recursion *
 - [ ] **Chapter 6:** Return Values *
