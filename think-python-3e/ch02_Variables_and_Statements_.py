@@ -385,11 +385,11 @@ You might notice that the last result is slightly different from the other two. 
 can find out which is correct.
 
 import math
-print(math.e ** 2) # 20.085536923187664 "not same"
+print(math.e ** 2) # 20.085536923187664 "not same" ✕
 
 import math
-print(math.pow(math.e, 2)) # 7.3890560989306495 "same"
+print(math.pow(math.e, 2)) # 7.3890560989306495 "same" ✓
 
 import math
 x = 2
-print(math.exp(x)) # 7.38905609893065 "same"
+print(math.exp(x)) # 7.38905609893065 "same" ✓
