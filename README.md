@@ -5,7 +5,7 @@
 ## Progress Tracker 📚 ('Think python, 3rd edition')
 - [✅] **Chapter 1:** Programming as a Way of Thinking *(completed)
 - [✅] **Chapter 2:** Variables and Statements *(completed)
-- [ ] **Chapter 3:** Functions *(Calling function - Completed - Repetition Next)
+- [ ] **Chapter 3:** Functions *(Variable And Diagram Are Local - Completed - Stack Diagram Next)
 - [ ] **Chapter 4:** Functions and Interfaces *
 - [ ] **Chapter 5:** Conditionals and Recursion *
 - [ ] **Chapter 6:** Return Values *
