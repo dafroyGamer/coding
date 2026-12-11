@@ -6,7 +6,7 @@
 - [✅] **Chapter 1:** Programming as a Way of Thinking *(completed)
 - [✅] **Chapter 2:** Variables and Statements *(completed)
 - [✅] **Chapter 3:** Functions *(completed)
-- [ ] **Chapter 4:** Functions and Interfaces *(Next)!
+- [ ] **Chapter 4:** Functions and Interfaces *( The jupyturtle module completed - Making square Next)!
 - [ ] **Chapter 5:** Conditionals and Recursion *
 - [ ] **Chapter 6:** Return Values *
 - [ ] **Chapter 7:** Iteration and Search *
