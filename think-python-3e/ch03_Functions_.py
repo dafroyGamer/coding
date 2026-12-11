@@ -150,11 +150,11 @@ def print_verse():
 
 print_verse()
 
-# Spam, Spam, Spam, Spam, 
-# Spam, Spam, Spam, Spam, 
-# Spam, Spam, 
-# (lovely Spam, Wonderfull Spam!)
-# Spam, Spam, 
+ Spam, Spam, Spam, Spam, 
+ Spam, Spam, Spam, Spam, 
+ Spam, Spam, 
+ (lovely Spam, Wonderfull Spam!)
+ Spam, Spam, 
 
 When we run print_verse, it calls first_two_lines, which calls repeat, which calls
 print. That’s a lot of functions.
@@ -284,3 +284,309 @@ part1 or part2.
 # ==========================================
 # 7. Stack diagram (p. 7)
 # ==========================================
+To keep track of which variables can be used where, it is sometimes useful to draw a
+stack diagram. Like state diagrams, stack diagrams show the value of each variable,
+but they also show the function each variable belongs to.
+
+Each function is represented by a frame. A frame is a box with the name of a function
+on the outside and the parameters and local variables of the function on the inside.
+# pretend there is a box
+ _main_ line1 ---> 'Always look on the'
+        line2 ---> 'bright side of life.'
+
+cat_twice part1 ---> 'Always look on the'
+          part2 ---> 'bright side of life.'
+          cat ---> 'Always look on the bright side of life.'
+ 
+print_twince S ---> 'Always look on the bright side of life.'
+
+print ? ---> 'Always look on the bright side of life.'
+
+The frames are arranged in a stack that indicates which function called which, and so
+on. Reading from the bottom, print was called by print_twice, which was called by
+cat_twice, which was called by __main__—which is a special name for the topmost
+frame. When you create a variable outside of any function, it belongs to __main__.
+
+In the frame for print, the question mark indicates that we don’t know the name of
+the parameter. If you are curious, ask a virtual assistant, “What are the parameters of
+the Python print function?”
+
+# ==========================================
+# 8. Traceback (p. 8)
+# ==========================================
+When a runtime error occurs in a function, Python displays the name of the function
+that was running, the name of the function that called it, and so on, up the stack.
+
+To see an example, I’ll define a version of print_twice that contains an error—it tries
+to print cat, which is a local variable in another function:
+def print_twice(string):
+ print(cat) # NameError
+ print(cat)
+
+Now here’s what happens when we run cat_twice:
+cat_twice(line1, line2)
+
+raceback (most recent call last):
+File <string>:2
+
+Cell In[21], line 3 in cat_twice
+print_twice(cat)
+
+Cell In[26], line 2 in print_twice
+ print(cat) # NameError
+
+NameError: name 'cat' is not define
+
+The error message includes a traceback, which shows the function that was running
+when the error occurred, the function that called it, and so on. In this example, it
+shows that cat_twice called print_twice, and the error occurred in a print_twice.
+
+ The order of the functions in the traceback is the same as the order of the frames in
+the stack diagram. The function that was running is at the bottom.
+
+# ==========================================
+# 9. Why function? (p. 9)
+# ==========================================
+It may not be clear yet why it is worth the trouble to divide a program into functions.
+There are several reasons:
+
+• Creating a new function gives you an opportunity to name a group of statements,
+which makes your program easier to read and debug.
+• Functions can make a program smaller by eliminating repetitive code. Later, if
+you make a change, you only have to make it in one place.
+• Dividing a long program into functions allows you to debug the parts one at a
+time and then assemble them into a working whole.
+• Well-designed functions are often useful for many programs. Once you write and
+debug one, you can reuse it.
+
+# ==========================================
+# 10. Debugging (p. 10)
+# ==========================================
+Debugging can be frustrating, but it is also challenging, interesting, and sometimes
+even fun. And it is one of the most important skills you can learn.
+
+ In some ways debugging is like detective work. You are given clues and you have to
+infer the events that led to the results you see.
+
+Debugging is also like experimental science. Once you have an idea about what is
+going wrong, you modify your program and try again. If your hypothesis was correct,
+you can predict the result of the modification, and you take a step closer to a working
+program. If your hypothesis was wrong, you have to come up with a new one.
+
+ For some people, programming and debugging are the same thing; that is, program‐
+ming is the process of gradually debugging a program until it does what you want.
+The idea is that you should start with a working program and make small modifica‐
+tions, debugging them as you go.
+
+If you find yourself spending a lot of time debugging, that is often a sign that you are
+writing too much code before you start tests. If you take smaller steps, you might find
+that you can move faster.
+
+# ==========================================
+# 11. Glossary (p. 11)
+# ==========================================
+function definition: A statement that creates a function.
+
+header: The first line of a function definition.
+
+body: The sequence of statements inside a function definition.
+
+ function object: A value created by a function definition. The name of the function is
+a variable that refers to a function object.
+
+parameter: A name used inside a function to refer to the value passed as an
+argument.
+
+loop: A statement that runs one or more statements, often repeatedly.
+
+local variable: A variable defined inside a function, which can only be accessed inside
+the function.
+
+stack diagram: A graphical representation of a stack of functions, their variables, and
+the values they refer to.
+
+frame: A box in a stack diagram that represents a function call. It contains the local
+variables and parameters of the function.
+
+traceback: A list of the functions that are executing, printed when an exception
+occurs.
+
+# ==========================================
+# 12. Exercises (p. 12)
+# ==========================================
+# Ask a Virtual Assistant
+By convention, the statements in a function or a for loop are indented by four spaces.
+But not everyone agrees with that convention. If you are curious about the history of
+this great debate, ask a virtual assistant to “tell me about spaces and tabs in Python.”
+
+Virtual assistants are pretty good at writing small functions:
+
+1. Ask your favorite VA to “write a function called repeat that takes a string and an
+integer and prints the string the given number of times.”
+
+2. If the result uses a for loop, you could ask, “Can you do it without a for loop?”
+
+3. Pick any other function in this chapter and ask a virtual assistant to write it. The
+challenge is to describe the function precisely enough to get what you want. Use
+the vocabulary you have learned so far in this book.
+
+Virtual assistants are also pretty good at debugging functions:
+
+1. Ask a virtual assistant what’s wrong with this version of print_twice:
+def print_twice(string):
+ print(cat)
+ print(cat)
+# And if you get stuck on any of the following exercises, consider asking a virtual assistant for help.
+
+# 1st Exercises
+Write a function named print_right that takes a string named text as a parameter
+and prints the string with enough leading spaces that the last letter of the string is in
+the 40th column of the display.
+
+Hint: use the len function, the string concatenation operator (+), and the string repe‐
+tition operator (*).
+
+Here’s an example that shows how it should work:
+print_right("Monty")
+print_right("Python's")
+print_right("Flying Circus")
+
+                           Monty
+                        Python's
+                   Flying Circus
+# result:
+ def print_right(text):
+    print(" " * (40 - len(text)) + text) # the function prints the text right-aligned in a 40-character wide field
+
+print_right("Monty")
+print_right("Python's")
+print_right("Flying Circus")
+
+                                   Monty
+                                Python's
+                           Flying Circus
+# quick explanation to land the perfect 40 collumn we have to (-) it with  the total word using len (e.g, len("monty") theres is 5 word meaning  40 - 5 = 35 leading spaces.
+# 35 spaces + 5 letters = 40 total columns).
+
+# 2nd Exercises
+Write a function called triangle that takes a string and an integer and draws a trian‐
+gle with the given height, made up of copies of the string. Here’s an example of a tri‐
+angle with five levels using the string 'L':
+triangle('L', 5)
+L
+LL
+LLL
+LLLL
+LLLLL
+
+# result:
+ L = "L"
+def triangle(n):
+    print(L * 1)
+    print(L * 2)
+    print(L * 3)
+    print(L * 4)
+    print(L * 5)
+n = 5
+triangle(5)
+
+# Better version:
+def triangle(L, n):
+    for i in range(n):
+        print(L * (i + 1))
+
+triangle("L", 5)
+
+both result:
+L
+LL
+LLL
+LLLL
+LLLLL
+
+# 3rd Exercises
+Write a function called rectangle that takes a string and two integers and draws a
+rectangle with the given width and height, made up of copies of the string. Here’s an
+example of a rectangle with width 5 and height 4, using the string 'H':
+rectangle('H', 5, 4)
+
+HHHHH
+HHHHH
+HHHHH
+HHHHH
+
+# result:
+def rectangle(H, width, height):
+    for i in range(height):
+        print(H * width)
+rectangle('H', 5, 4) 
+
+HHHHH
+HHHHH
+HHHHH
+HHHHH
+ 
+Pro tip: Naming your first parameter string or char instead of H (e.g., def rectangle(char, width, height):) makes it even clearer that the function works for any symbol, not just the letter H!
+
+# 4th Exercises
+The song “99 Bottles of Beer” starts with this verse:
+99 bottles of beer on the wall,
+99 bottles of beer.
+Take one down, pass it around,
+98 bottles of beer on the wall.
+
+Then the second verse is the same, except that it starts with 98 bottles and ends with
+97. The song continues—for a very long time—until there are 0 bottles of beer.
+
+Write a function called bottle_verse that takes a number as a parameter and dis‐
+plays the verse that starts with the given number of bottles.
+
+Hint: consider starting with a function that can print the first, second, or last line of
+the verse, and then use it to write bottle_verse.
+
+Use this function call to display the first verse:
+bottle_verse(99)
+
+99 bottles of beer on the wall
+99 bottles of beer
+Take one down, pass it around
+98 bottles of beer on the wall
+
+If you want to print the whole song, you can use this for loop, which counts down
+from 99 to 1. You don’t have to completely understand this example—we’ll learn more
+about for loops and the range function later.
+for n in range(99, 0, -1):
+ bottle_verse(n)
+ print()
+
+def bottle_verse(n):
+    for i in range(n, 0, -1):
+        print(f"{i} bottles of beer on the wall, {i} bottles of beer.")
+        print(f"Take one down and pass it around, {i - 1} bottles of beer on the wall.\n")
+    print("No more bottles of beer on the wall, no more bottles of beer.")
+    print("Go to the store and buy some more, 99 bottles of beer on the wall.")
+bottle_verse(99)
+
+ # result: 
+ 99 bottles of beer on the wall, 99 bottles of beer.
+Take one down and pass it around, 98 bottles of beer on the wall.
+
+98 bottles of beer on the wall, 98 bottles of beer.
+Take one down and pass it around, 97 bottles of beer on the wall.
+
+97 bottles of beer on the wall, 97 bottles of beer.
+Take one down and pass it around, 96 bottles of beer on the wall.
+
+and so on...... until
+
+No more bottles of beer on the wall, no more bottles of beer.
+Go to the store and buy some more, 99 bottles of beer on the wall.
+
+an important detail and explanation on /n and \n:
+ \n is used to make blank spaces like enter. 
+ the important detail:
+• Backslash vs. Forward Slash: Make sure to always use a backslash (\n). If you type a forward slash (/n), Python treats it as normal text and literally prints /n on the screen.
+• Escape Characters: The backslash \ is called an "escape character" because it tells Python that the letter right after it has a special meaning rather than being a normal letter (another common one is \t for a tab).
+• Alternative way to make a blank line: Instead of putting \n inside your string, you can also just write an empty print() on the next line—both do the exact same thing!
+
+# Completed                                                                                                                                                                     
